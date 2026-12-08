@@ -1,50 +1,71 @@
 ---
 attendee-types:
-  - name: "Speaker"
-    color: "211, 165, 255"
-    email-overrides: []
-    ticket-titles:
-      - "Speaker (Main Day only)"
-    email-overrides: []
-
-  - name: "Sponsor"
-    color: "0, 152, 254"
-    ticket-titles:
-     - "Sponsor (Main Day only)"
-    email-overrides: []
-
-  - name: "Staff"
-    color: "255, 109, 10"
-    ticket-titles:
-      - ""
-    email-overrides: []
-
-  - name: "Vip"
-    color: "255, 109, 10"
-    email-overrides: []
-    ticket-titles: []
-
-  - name: "Student"
-    color: "159, 219, 255"
-    email-overrides: []
-    ticket-titles: []
-
+  # Order matters: later matches override earlier ones.
   - name: "Attendee"
     color: "159, 219, 255"
     background-size: 220
     email-overrides: []
     ticket-titles:
-      - "KCD Main Day only ‚Äî Early Bird (-23%)"
-      - "KCD Main Day + Workshops ‚Äî Early Bird (-25%)"
-      - "KCD Main Day only"
-      - "KCD Main Day + Workshops"
+      - "KCD Main Day only — Blind Bird"
+      - "KCD Main Day only — Normal Ticket"
+      - "KCD Main Day + Workshops — Blind Bird"
+      - "KCD Main Day + Workshops — Normal Ticket"
+      - "X - Corporate Ticket - Main Day + Workshop"
 
   - name: "Workshops"
     color: "0, 0, 0"
     background-size: 220
     email-overrides: []
     ticket-titles:
-      - "KCD Workshops Add-On"
+      - "KCD Workshop - Upgrade Ticket"
+
+  - name: "Student"
+    color: "159, 219, 255"
+    email-overrides: []
+    ticket-titles:
+      - "KCD Main Day only - Student ticket"
+    discounts:
+      - "KCD SR STUDENT 1"
+      - "KCD SR STUDENT 2"
+      - "KCD SR 2026 STUDENT 4"
+      - "KCD SR 2026 STUDENT 5"
+      - "KCD SR 2026 STUDENT 6"
+
+  - name: "Vip"
+    color: "255, 109, 10"
+    email-overrides: []
+    ticket-titles: []
+
+  - name: "Sponsor"
+    color: "0, 152, 254"
+    email-overrides: []
+    ticket-titles:
+      - "KCD Main Day - Sponsor"
+    discounts:
+      - "KCD SR 2026 - CERN - Sponsor"
+
+  - name: "Media"
+    color: "255, 109, 10"
+    email-overrides: []
+    ticket-titles: []
+    discounts:
+      - "KCD SR - Videographer / Photographer"
+
+  - name: "Speaker"
+    color: "211, 165, 255"
+    email-overrides: []
+    ticket-titles: []
+    discounts:
+      - "KCD SR 2026 - SPEAKER"
+
+  - name: "Staff"
+    color: "255, 109, 10"
+    email-overrides: []
+    ticket-titles:
+      - "KCD Main Day - Staff"
+    discounts:
+      - "KCD Suisse Romande Organizer"
+
 data:
   - field: "First Name"
     font: "fonts/OpenSans-Bold.ttf"

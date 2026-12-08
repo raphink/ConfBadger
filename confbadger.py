@@ -109,6 +109,9 @@ def createBadge(template = "badge_template.png",
 
     #logger.debug(f"Df post merge: {df.columns}")
     for index, values in df.iterrows():
+        if not str(values["First Name"]).strip() and not str(values["Last Name"]).strip():
+            logger.info(f"Skipping row {index} ({values['Ticket number']}): no name")
+            continue
         try:
             order_number            = values["Order number"]        
             ticket_number           = values["Ticket number"]
@@ -122,6 +125,7 @@ def createBadge(template = "badge_template.png",
             ticket_title            = values["Ticket title"]
             ticket_venue            = values["Ticket venue"]
             access_code             = values["Access code"]
+            discount                = values.get("Discount", "")
             price                   = values["Price"]
             currency                = values["Currency"]
             number_of_tickets       = values["Number of tickets"]
@@ -192,7 +196,8 @@ END:VCARD'''
                             color = str_to_tuple(attendee["color"])
                             break
                     # Then check ticket title
-                    if ticket_title in attendee["ticket-titles"]:
+                    if ticket_title in attendee["ticket-titles"] or \
+                       (discount and discount in attendee.get("discounts", [])):
                             logger.debug(f"name: {firstname} {lastname}, ticket type: {attendee['name']}")
                             attendee_type = attendee["name"]
                             color = str_to_tuple(attendee["color"])

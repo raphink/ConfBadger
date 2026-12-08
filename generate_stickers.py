@@ -72,6 +72,7 @@ def draw_label(label, width, height, obj):
     company = obj.get('Company', '')
     title = obj.get('Title', '')
     ticket_title = obj.get('Ticket title', '')
+    discount = obj.get('Discount', '')
     email = obj.get('Email', '')
     ticket_number = obj.get('Ticket number', '')
     config_data = obj.get('_config', {})
@@ -161,8 +162,13 @@ END:VCARD'''
         while len(' '.join(words)) > first_name_limit and len(words) > 1:
             words.pop()
         first_display = ' '.join(words)
+    # Shrink font so the first name fits the text area (min 60% of configured size)
+    first_size = first_name_size
+    while first_size > first_name_size * 0.6 and \
+          pdfmetrics.stringWidth(first_display, name_font, first_size) > text_area_width:
+        first_size -= 0.5
     label.add(shapes.String(left_margin, y_pos, first_display, 
-                           fontName=name_font, fontSize=first_name_size, fillColor=black))
+                           fontName=name_font, fontSize=first_size, fillColor=black))
     y_pos -= (first_name_size + name_gap)  # Space after first name, now configurable
     
     # Last Name (medium, red, bold)
@@ -217,13 +223,14 @@ END:VCARD'''
                 bar_color = colors.Color(rgb_parts[0]/255, rgb_parts[1]/255, rgb_parts[2]/255)
                 break
             # Then check ticket title
-            if ticket_title in atype.get('ticket-titles', []):
+            # Then check ticket title / discount (later matches override earlier ones)
+            if ticket_title in atype.get('ticket-titles', []) or \
+               (discount and discount in atype.get('discounts', [])):
                 attendee_type = atype['name'].upper()
                 # Parse color from config (format: "R, G, B")
                 color_str = atype.get('color', '159, 219, 255')
                 rgb_parts = [int(x.strip()) for x in color_str.split(',')]
                 bar_color = colors.Color(rgb_parts[0]/255, rgb_parts[1]/255, rgb_parts[2]/255)
-                break
     
     # Bottom colored bar with attendee type - only extends to QR code
     # Add bottom margin to lift the bar off the bottom edge
@@ -417,6 +424,7 @@ def generate_stickers(csv_file='data.csv', output_file='stickers.pdf',
             'Title': row.get('Title', ''),
             'Email': row.get('Email', ''),
             'Ticket title': row.get('Ticket title', ''),
+            'Discount': row.get('Discount', ''),
             'Ticket number': row.get('Ticket number', ''),
             '_config': config_data  # Pass config to draw function
         }
